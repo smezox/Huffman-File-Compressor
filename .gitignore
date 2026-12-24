@@ -1,0 +1,10 @@
+*.exe
+*.o
+*.huf
+*.tmp
+
+data/*
+!data/.gitkeep
+
+build/*
+!build/.gitkeep
