@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huffman File Compressor</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="eyebrow">DSA MINI PROJECT · LOSSLESS COMPRESSION</div>
+  <h1>Huffman File Compressor</h1>
+  <p>frequency analysis, Min Heap merges, Huffman tree construction, prefix codes, bit encoding, and lossless decompression.</p>
+</header>
+
+<section class="grid">
+  <article class="card panel">
+    <div class="panel-title"><span class="step-dot">01</span><div><h2>Compress</h2><p>Upload any file up to 32 MB.</p></div></div>
+    <input id="c" type="file">
+    <button id="cb">Compress File</button>
+    <div id="cr"></div>
+  </article>
+  <article class="card panel">
+    <div class="panel-title"><span class="step-dot">02</span><div><h2>Decompress</h2><p>Upload a generated <code>.huf</code> file.</p></div></div>
+    <input id="d" type="file" accept=".huf">
+    <button id="db">Decompress File</button>
+    <div id="dr"></div>
+  </article>
+</section>
+
+<section class="card overview">
+  <div class="section-head"><div><div class="eyebrow">ALGORITHM PIPELINE</div><h2>What happens during compression?</h2></div></div>
+  <div class="pipeline">
+    <div><b>1</b><span>Frequency<br>Table</span></div><i>→</i>
+    <div><b>2</b><span>Min Heap</span></div><i>→</i>
+    <div><b>3</b><span>Greedy<br>Merge</span></div><i>→</i>
+    <div><b>4</b><span>Huffman<br>Tree</span></div><i>→</i>
+    <div><b>5</b><span>Prefix<br>Codes</span></div><i>→</i>
+    <div><b>6</b><span>Bit<br>Encoding</span></div>
+  </div>
+</section>
+
+<section id="process" class="card process hidden">
+  <div class="section-head"><div><div class="eyebrow">LIVE ALGORITHM TRACE</div><h2>Actual compression process</h2><p id="processIntro"></p></div></div>
+  <div id="stats" class="stats"></div>
+
+  <div class="trace-grid">
+    <article class="trace-card"><div class="trace-num">STEP 1</div><h3>Frequency analysis</h3><p>Every byte is counted. Frequent bytes are candidates for shorter Huffman codes.</p><div id="freqTable" class="table-wrap"></div></article>
+    <article class="trace-card"><div class="trace-num">STEP 2–3</div><h3>Min Heap → greedy merges</h3><p>At every iteration, the two least-frequent nodes are extracted and combined.</p><div id="mergeTable" class="table-wrap"></div></article>
+  </div>
+
+  <article class="trace-card full"><div class="trace-num">STEP 4</div><h3>Huffman tree visualization</h3><p>Leaves are symbols; internal nodes are merged frequencies. The left edge is 0 and the right edge is 1.</p><div id="treeWrap" class="tree-wrap"><svg id="treeSvg"></svg></div></article>
+
+  <div class="trace-grid">
+    <article class="trace-card"><div class="trace-num">STEP 5</div><h3>Generated prefix codes</h3><p>Each symbol receives a unique prefix-free binary code.</p><div id="codeTable" class="table-wrap"></div></article>
+    <article class="trace-card"><div class="trace-num">STEP 6</div><h3>Bit-level encoding</h3><p>The original bytes are replaced by their Huffman codes and packed into bytes.</p><div class="bit-box" id="bitPreview"></div><div id="encodingMath"></div></article>
+  </div>
+
+  <article class="trace-card full"><div class="trace-num">COMPLEXITY</div><h3>DSA performance</h3><div class="complexity"><div><b>Frequency counting</b><span>O(n)</span></div><div><b>Heap operations</b><span>O(log k)</span></div><div><b>Tree construction</b><span>O(k log k)</span></div><div><b>Code generation</b><span>O(k)</span></div><div><b>Encoding</b><span>O(n)</span></div><div><b>Decoding</b><span>O(n)</span></div></div><p class="note">n = number of bytes in the file; k = number of distinct byte values, with k ≤ 256.</p></article>
+</section>
+
+<section class="card overview"><div class="section-head"><div><div class="eyebrow">VIVA READY</div><h2>Why this is a DSA project</h2></div></div><div class="viva-grid"><div><b>Min Heap</b><span>Efficiently selects the two smallest frequencies.</span></div><div><b>Greedy Algorithm</b><span>Repeatedly combines the two least-frequent nodes.</span></div><div><b>Binary Tree</b><span>Stores the prefix-code structure.</span></div><div><b>Recursion</b><span>Traverses the tree to generate codes.</span></div><div><b>Bit Manipulation</b><span>Packs 0/1 codes into bytes.</span></div><div><b>File I/O</b><span>Creates and restores real files.</span></div></div></section>
+
+<section class="card syllabus"><div class="section-head"><div><div class="eyebrow">COURSE ALIGNMENT</div><h2>How the project maps to the syllabus</h2><p>Huffman coding is the application; the underlying implementation directly demonstrates topics from Units 1, 2 and 4.</p></div></div><div class="syllabus-grid"><div class="syllabus-item"><span class="unit">UNIT 1</span><b>Binary Trees</b><p>Huffman Tree construction, leaf/internal nodes, and recursive tree traversal.</p></div><div class="syllabus-item"><span class="unit">UNIT 2</span><b>Binary Heap</b><p>Min Heap property, insertion, minimum extraction, and heap-based priority selection.</p></div><div class="syllabus-item"><span class="unit">UNIT 4</span><b>Greedy Technique</b><p>Repeatedly choosing the two least-frequent nodes and combining them.</p></div><div class="syllabus-item"><span class="unit">UNIT 4</span><b>Algorithmic Efficiency</b><p>O(n), O(k log k), O(log k) analysis and measured compression results.</p></div></div><div class="syllabus-note"><b>Viva point:</b> Huffman coding is not claimed as a new syllabus topic. It is implemented as a practical application of the binary-tree, binary-heap, greedy, and algorithm-analysis concepts in the course.</div></section>
+</main>
+<script src="/app.js"></script>
+</body></html>
